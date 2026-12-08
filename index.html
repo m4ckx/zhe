@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA — Beyond Ordinary</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: #08090f;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: #713cff;
+  filter: blur(180px);
+  opacity: .18;
+  top: -200px;
+  left: -150px;
+  z-index: -1;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 9%;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #a78bfa;
+}
+
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  margin-right: 25px;
+  font-size: 13px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #a78bfa;
+}
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.tag {
+  border: 1px solid #37304f;
+  background: #171322;
+  padding: 8px 18px;
+  border-radius: 30px;
+  color: #bca7ff;
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 85px);
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+h1 span {
+  background: linear-gradient(90deg, #a78bfa, #ec4899);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.description {
+  color: #92929e;
+  max-width: 500px;
+  line-height: 2.2;
+  margin: 20px auto 30px;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  padding: 13px 27px;
+  border-radius: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.primary {
+  background: #9065ff;
+  color: white;
+  box-shadow: 0 0 30px #9065ff40;
+}
+
+.secondary {
+  background: #171722;
+  border: 1px solid #30303e;
+  color: white;
+}
+
+button:hover {
+  transform: translateY(-4px);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  padding: 20px 9% 80px;
+}
+
+.card {
+  background: linear-gradient(145deg, #171722, #101018);
+  border: 1px solid #292838;
+  border-radius: 20px;
+  padding: 28px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #9065ff;
+}
+
+.icon {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #898998;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #666;
+  border-top: 1px solid #20202b;
+  font-size: 12px;
+}
+
+#clock {
+  color: #a78bfa;
+  font-size: 13px;
+  margin-top: 35px;
+  direction: ltr;
+}
+
+@media(max-width:600px) {
+  nav { padding: 22px 6%; }
+  nav a { margin-right: 10px; font-size: 11px; }
+  .cards { padding: 10px 6% 50px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">NOVA.</div>
+  <div>
+    <a href="#home">خانه</a>
+    <a href="#features">امکانات</a>
+    <a href="#about">درباره</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="tag">✦ WELCOME TO THE FUTURE</div>
+
+  <h1>
+    فراتر از<br>
+    <span>محدودیت‌ها.</span>
+  </h1>
+
+  <p class="description">
+    دنیایی متفاوت برای ایده‌های متفاوت.
+    اینجا جایی است که خلاقیت، تکنولوژی و طراحی
+    در کنار هم قرار می‌گیرند.
+  </p>
+
+  <div class="buttons">
+    <button class="primary" onclick="explore()">شروع کن ↗</button>
+    <button class="secondary" onclick="about()">بیشتر بدان</button>
+  </div>
+
+  <div id="clock"></div>
+</section>
+
+<section class="cards" id="features">
+
+  <div class="card">
+    <div class="icon">◈</div>
+    <h3>طراحی مدرن</h3>
+    <p>تجربه‌ای مینیمال و چشم‌نواز با جزئیات دقیق و ظاهری مدرن.</p>
+  </div>
+
+  <div class="card">
+    <div class="icon">✧</div>
+    <h3>خلاقیت نامحدود</h3>
+    <p>ایده‌های تازه، ترکیب رنگ‌های جذاب و فضایی متفاوت.</p>
+  </div>
+
+  <div class="card">
+    <div class="icon">⌘</div>
+    <h3>تجربه سریع</h3>
+    <p>ساختاری سبک، واکنش‌گرا و سازگار با موبایل و دسکتاپ.</p>
+  </div>
+
+</section>
+
+<footer id="about">
+  Designed with curiosity. © 2026 — NOVA.
+</footer>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("en-US");
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+function explore() {
+  document.getElementById("features").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function about() {
+  alert("Welcome to NOVA. Think beyond limits. ✨");
+}
+</script>
+
+</body>
+</html>
